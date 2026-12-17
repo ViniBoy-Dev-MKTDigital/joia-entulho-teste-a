@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the landing page on TanStack Start, with shared commercial values in `src/lib/business.ts` and CRM delivery in `src/lib/quote.functions.ts`; this keeps prices, contact behavior and form payload rules consistent across sections.
