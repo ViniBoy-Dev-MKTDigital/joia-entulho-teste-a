@@ -20,6 +20,7 @@ export function Analytics() {
     const adsId = import.meta.env["VITE_GOOGLE_ADS_ID"] as string | undefined;
 
     window.dataLayer = window.dataLayer ?? [];
+    document.documentElement.dataset["analyticsReady"] = "true";
 
     if (gtmId && /^GTM-[A-Z0-9]+$/.test(gtmId)) {
       window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });

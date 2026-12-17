@@ -322,9 +322,14 @@ function PriceCard({ type, dark = false }: { type: "passeio" | "ensacar"; dark?:
           </div>
           <div className="mt-4 flex items-end justify-between gap-4 border-t border-current/15 pt-4">
             <span className="text-sm font-semibold">Total estimado</span>
-            <strong className="font-display text-3xl font-extrabold tracking-tight text-accent">
-              {formatCurrency(total)}
-            </strong>
+              <strong
+                className={cn(
+                  "font-display text-3xl font-extrabold tracking-tight",
+                  dark ? "text-accent" : "text-foreground",
+                )}
+              >
+                {formatCurrency(total)}
+              </strong>
           </div>
           <p
             className={cn(
