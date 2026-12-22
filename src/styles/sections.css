@@ -1,0 +1,416 @@
+/* Estilo de cada seção da página (sections), na mesma ordem do App.tsx. */
+.section {
+  padding: 80px 0;
+}
+
+.section--muted {
+  background: var(--color-bg-muted);
+}
+
+.section--dark {
+  background: var(--color-bg-dark);
+  color: #fff;
+}
+
+.section--dark .lead {
+  color: rgb(255 255 255 / 0.75);
+}
+
+/* Hero: a figura fica "em pé" sobre a faixa de benefícios, por isso sem espaço embaixo */
+.hero {
+  padding: 56px 0 0;
+}
+
+.hero-text {
+  padding-bottom: 64px;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero--no-image .hero-inner {
+  grid-template-columns: 1fr;
+  max-width: 760px;
+}
+
+.tag {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 14px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 18px;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.hero-figure {
+  justify-self: center;
+  align-self: end;
+  width: auto;
+  height: min(520px, 70vh);
+}
+
+/* Faixa de benefícios */
+.benefits {
+  background: var(--color-bg-muted);
+  border-block: 1px solid var(--color-border);
+}
+
+.benefits-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding-block: 20px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.benefits-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.benefits-list svg {
+  color: var(--color-accent);
+}
+
+/* Nossos serviços (galeria de fotos) */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--color-bg-muted); /* cor de fundo enquanto a foto carrega */
+}
+
+/* Serviços */
+.service-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card .check-list {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0 28px;
+}
+
+.service-card .btn {
+  margin-top: auto;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.note svg {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Como funciona */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.step {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.step-number {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-border);
+}
+
+.step p {
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+
+/* Por que nós */
+.why {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.why .btn {
+  margin-top: 28px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.why-grid p {
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+
+/* Depoimentos */
+blockquote {
+  font-size: 0.98rem;
+  margin-bottom: 16px;
+}
+
+/* Formulário */
+.quote {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.consultants-label {
+  margin-top: 28px;
+  font-weight: 600;
+}
+
+.consultants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.consultant {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--radius);
+  transition: background-color 0.2s;
+}
+
+.consultant:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.consultant svg {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.consultant strong {
+  display: block;
+  line-height: 1.2;
+}
+
+.form {
+  color: var(--color-text);
+  display: grid;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px; /* evita zoom no iPhone */
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form-disclaimer {
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Perguntas frequentes */
+.faq details {
+  border-bottom: 1px solid var(--color-border);
+  padding: 18px 0;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq details p {
+  margin-top: 10px;
+}
+
+/* Chamada final: o pintor fica "em pé" na borda de baixo da seção */
+.final-cta {
+  padding-bottom: 0;
+}
+
+.final-cta-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+}
+
+.final-cta-text {
+  padding-bottom: 80px;
+}
+
+.final-cta .lead {
+  margin-bottom: 28px;
+}
+
+.final-cta-figure {
+  align-self: end;
+  width: auto;
+  height: 420px;
+}
+
+/* Tablet e celular */
+@media (max-width: 900px) {
+  .hero-inner,
+  .why,
+  .quote {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .hero-figure {
+    height: 380px;
+  }
+
+  .final-cta-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+    text-align: center;
+  }
+
+  .final-cta-text {
+    padding-bottom: 32px;
+  }
+
+  .final-cta-figure {
+    justify-self: center;
+    height: 300px;
+  }
+}
+
+@media (max-width: 560px) {
+  .section {
+    padding: 56px 0;
+  }
+
+  .hero {
+    padding-top: 32px;
+  }
+
+  .hero-text {
+    padding-bottom: 32px;
+  }
+
+  .hero-figure {
+    height: 300px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .steps,
+  .why-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

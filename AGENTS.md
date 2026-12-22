@@ -1,32 +1,21 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
+# Instruções para agentes
 
-## What Lovable manages
+Landing page de campanha (Google Ads / Meta Ads) do serviço de coleta de entulho do Depósito Joia.
+React 19 + Vite + TypeScript, CSS puro. Hospedagem: Vercel (site estático, `dist/`).
 
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
+## Regras
 
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-<!-- LOVABLE:END -->
-
-- Keep the landing page on TanStack Start, with shared commercial values in `src/lib/business.ts` and CRM delivery in `src/lib/quote.functions.ts`; this keeps prices, contact behavior and form payload rules consistent across sections.
+- Uma página só, sem rotas. A ordem das seções fica em `src/App.tsx`.
+- Camadas: textos em `src/content/`, dados da empresa e IDs em `src/config/`, lógica em
+  `src/lib/`, componentes em `src/components/{layout,sections,ui}`, estilos em `src/styles/`.
+  Um ajuste deve tocar só a camada necessária.
+- Textos nunca ficam escritos dentro dos componentes: vão para `src/content/entulho.ts`.
+- Todo link de WhatsApp usa `WhatsAppButton` (`src/components/ui/`), para registrar a conversão.
+- Sem preços, calculadora de coleta, depoimentos inventados ou imagens geradas por IA. Fotos ficam em
+  `public/images/` e vêm do cliente.
+- O formulário só monta a mensagem e abre o WhatsApp. Não há backend nem CRM.
+- O build pré-renderiza a página (`src/entry-server.tsx` + `scripts/prerender.mjs`) e o navegador
+  faz hydrate. Componentes devem renderizar igual no servidor e no navegador: nada de `window`,
+  `localStorage` ou valores aleatórios durante o render (use `useEffect` ou handlers).
+- Imagens em WebP; fotos da galeria em duas larguras (400 e 720, proporção 3×4).
+- Não rodar `npm run dev` automaticamente: o computador do usuário trava. Peça que ele rode.

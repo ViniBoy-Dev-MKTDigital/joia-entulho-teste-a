@@ -1,0 +1,19 @@
+/* Cores, fontes e medidas. Para mudar a identidade visual, altere aqui.
+   Base: cores da logo do Depósito Joia (azul #004fa3 e vermelho #ff171e). */
+:root {
+  --color-primary: #004fa3; /* azul Joia: botões e links */
+  --color-primary-dark: #003d7e;
+  --color-accent: #ff171e; /* vermelho Joia: ícones e destaques (não usar em texto pequeno) */
+  --color-text: #15213a;
+  --color-muted: #566079;
+  --color-bg: #ffffff;
+  --color-bg-muted: #f1f5fb;
+  --color-bg-dark: #002f63; /* azul escuro do formulário */
+  --color-border: #dbe3ef;
+
+  --font: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 10px;
+  --container: 1120px;
+  --header-height: 72px;
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.08);
+}
